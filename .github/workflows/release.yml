@@ -1,0 +1,47 @@
+# Check the example, and publish its source as a GitHub Release when a vX.Y.Z tag is pushed.
+#
+# The CAS BACnet Stack is a licensed product and is NOT available here, so this cannot run the example. It checks what a
+# visitor without the stack sees. Run the Wire Tests (tests/README.md) on a computer that has the package before you tag.
+name: check-and-release
+
+on:
+  pull_request:
+  push:
+    tags: ["v*.*.*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: No part of the CAS BACnet Stack is in this repository
+        run: |
+          if git ls-files | grep -iE '\.(whl|nupkg|dll|so|dylib|lib|a|node)$|CASBACnetStack[^/]*\.(cs|py|h|cpp)$'; then
+            echo "FAIL: a file of the licensed stack is committed"; exit 1
+          fi
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: The source compiles
+        run: python -m py_compile main.py common/*.py tests/*.py wiretest/*.py
+      - name: Without the stack, --help works and a run says what is missing
+        run: |
+          python main.py --help
+          set +e
+          python main.py --port 47823 2> stderr.txt
+          code=$?
+          set -e
+          cat stderr.txt
+          [ "$code" = "1" ] || { echo "FAIL: exit code $code, want 1"; exit 1; }
+          [ "$(head -n 1 stderr.txt)" = "ERROR: This example cannot run without the CAS BACnet Stack library." ]
+      - name: Publish the source
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git archive --format=zip --prefix=BACnetProfileExample-B-BC-Python/ -o BACnetProfileExample-B-BC-Python.zip HEAD
+          gh release create "$GITHUB_REF_NAME" BACnetProfileExample-B-BC-Python.zip --title "$GITHUB_REF_NAME" --generate-notes
