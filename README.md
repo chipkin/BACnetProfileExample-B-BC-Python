@@ -214,7 +214,7 @@ python tests/run_wire_tests.py
 | `sched_e_b_remote_peer.py` | The schedule writes the other device after a change of its default (uses bacpypes3). |
 | `calendar_reference_check.py` | A date added to the calendar makes the schedule take its holiday value (uses bacpypes3). |
 
-It ends with `ALL WIRE TESTS PASSED` after about two minutes; two of the scripts need `python -m pip install -r tests/requirements.txt` first. Of those two, `sched_e_b_remote_peer.py` passes on Linux only: on Windows, bacpypes3 0.2.2 does not see the write that it waits for (`controller_test.py` checks the same there).
+It ends with `ALL WIRE TESTS PASSED` after about two minutes; two of the scripts need `python -m pip install -r tests/requirements.txt` first. That file keeps bacpypes3 below 0.2: on Windows, 0.2.2 takes every received message for a broadcast and ignores the write that `sched_e_b_remote_peer.py` waits for.
 
 ## The BACnet profile example series
 
