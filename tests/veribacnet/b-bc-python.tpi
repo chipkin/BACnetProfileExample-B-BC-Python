@@ -217,7 +217,7 @@ object-identifier: (device, 389005)
 object-name: "Chipkin Example B-BC"
 object-type: DEVICE
 apdu-segment-timeout: 5000
-apdu-timeout: 4000
+apdu-timeout: 10000
 application-software-version: "1.0.0"
 daylight-savings-status: ?
 description: "Chipkin CAS BACnet Stack example - B-BC (Building Controller) profile. Reads another device, alarms on what it reads, and has a schedule, a calendar, trend logs, time synchronisation, backup and restore."
@@ -333,9 +333,9 @@ log-interval: 100 W
 notification-threshold: 30
 records-since-notification: ?
 record-count: ? W <minimum: 0; maximum: 0>
--- start-time: {(25-December-2026), {19, 26, 0, 0}} is within 36 hours of the capture; a device sets such a value from its clock, so any value is accepted. To hold it literal, edit this line.
+-- start-time: {(25-December-2026), {20, 13, 26, 0}} is within 36 hours of the capture; a device sets such a value from its clock, so any value is accepted. To hold it literal, edit this line.
 start-time: ? W
--- stop-time: {(25-December-2026), {19, 36, 0, 0}} is within 36 hours of the capture; a device sets such a value from its clock, so any value is accepted. To hold it literal, edit this line.
+-- stop-time: {(25-December-2026), {20, 23, 26, 0}} is within 36 hours of the capture; a device sets such a value from its clock, so any value is accepted. To hold it literal, edit this line.
 stop-time: ? W
 stop-when-full: FALSE
 total-record-count: ?

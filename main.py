@@ -314,7 +314,7 @@ class Controller:
         # The first recipient: everyone on this network, every day, at any time. An operator can write others.
         every_day, process, confirmed = 0x7F, 1, False
         self.call(raw.BACnetStack_AddRecipientToNotificationClass, 1, every_day, 0, 0, 0, 0, 23, 59, 59, 99, process, confirmed,
-                  True, True, True, False, 0, True, 0, self.device.broadcast_address.link, 6)
+                  True, True, True, False, 0, True, 0, None, 0)  # network 0 and no address: a broadcast on this network
         self.call(raw.BACnetStack_SetPropertyWritable, ObjectType.NOTIFICATION_CLASS, 1, Property.RECIPIENT_LIST, True)
         self.call(raw.BACnetStack_SetAlarmsAndEventsForObjectEnabled, ObjectType.ANALOG_VALUE, 1, 1, NOTIFY_ALARM,
                   True, False, True, True, True)

@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-26T02:26:04.010Z",
+  "capturedAt": "2026-12-26T03:13:30.486Z",
   "target": {
     "address": "127.0.0.2",
     "port": 47852,
@@ -521,9 +521,9 @@
                   {
                     "tag": "time",
                     "value": {
-                      "hour": 19,
-                      "minute": 26,
-                      "second": 0,
+                      "hour": 20,
+                      "minute": 13,
+                      "second": 26,
                       "hundredths": 0
                     }
                   }
@@ -955,7 +955,7 @@
           "status": "ok",
           "value": {
             "tag": "unsignedInt",
-            "value": 4000
+            "value": 10000
           }
         },
         "applicationSoftwareVersion": {
@@ -1010,10 +1010,10 @@
           "value": {
             "tag": "time",
             "value": {
-              "hour": 19,
-              "minute": 26,
-              "second": 7,
-              "hundredths": 66
+              "hour": 20,
+              "minute": 13,
+              "second": 34,
+              "hundredths": 15
             }
           }
         },
@@ -1506,10 +1506,10 @@
               {
                 "tag": "time",
                 "value": {
-                  "hour": 19,
-                  "minute": 26,
-                  "second": 0,
-                  "hundredths": 7
+                  "hour": 20,
+                  "minute": 13,
+                  "second": 26,
+                  "hundredths": 86
                 }
               }
             ]
@@ -1950,14 +1950,7 @@
                   "tag": "address",
                   "value": {
                     "networkNumber": 0,
-                    "macAddress": [
-                      127,
-                      255,
-                      255,
-                      255,
-                      186,
-                      236
-                    ]
+                    "macAddress": []
                   }
                 },
                 "processIdentifier": {
@@ -2533,14 +2526,14 @@
           "status": "ok",
           "value": {
             "tag": "unsignedInt",
-            "value": 9
+            "value": 10
           }
         },
         "recordCount": {
           "status": "ok",
           "value": {
             "tag": "unsignedInt",
-            "value": 9
+            "value": 10
           }
         },
         "startTime": {
@@ -2560,9 +2553,9 @@
               {
                 "tag": "time",
                 "value": {
-                  "hour": 19,
-                  "minute": 26,
-                  "second": 0,
+                  "hour": 20,
+                  "minute": 13,
+                  "second": 26,
                   "hundredths": 0
                 }
               }
@@ -2586,9 +2579,9 @@
               {
                 "tag": "time",
                 "value": {
-                  "hour": 19,
-                  "minute": 36,
-                  "second": 0,
+                  "hour": 20,
+                  "minute": 23,
+                  "second": 26,
                   "hundredths": 0
                 }
               }
@@ -2606,7 +2599,7 @@
           "status": "ok",
           "value": {
             "tag": "unsignedInt",
-            "value": 9
+            "value": 10
           }
         },
         "lastNotifyRecord": {
@@ -2812,7 +2805,7 @@
           "status": "ok",
           "value": {
             "tag": "unsignedInt",
-            "value": 9
+            "value": 10
           }
         },
         "startTime": {
@@ -2878,7 +2871,7 @@
           "status": "ok",
           "value": {
             "tag": "unsignedInt",
-            "value": 9
+            "value": 10
           }
         },
         "loggingType": {
@@ -3185,7 +3178,7 @@
     }
   ],
   "errors": [],
-  "durationMs": 3939,
+  "durationMs": 3960,
   "maxApduLengthAccepted": 1476,
   "segmentationSupported": "both",
   "servicesSupported": [

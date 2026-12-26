@@ -7,7 +7,7 @@ Python scripts that start the example on `127.0.0.1` and talk to it as a BACnet 
 python tests/run_wire_tests.py [--port 47838] [--exe main.py]
 ```
 
-They need the example to run, so they need the licensed package. The run takes about two minutes; two of the scripts need `python -m pip install -r tests/requirements.txt` first. Of those two, `sched_e_b_remote_peer.py` passes on Linux only: on Windows, bacpypes3 0.2.2 does not see the write that it waits for (`controller_test.py` checks the same there).
+They need the example to run, so they need the licensed package. The run takes about two minutes; two of the scripts need `python -m pip install -r tests/requirements.txt` first. That file keeps bacpypes3 below 0.2: on Windows, 0.2.2 takes every received message for a broadcast and ignores the write that `sched_e_b_remote_peer.py` waits for.
 
 | Script | What it proves |
 |---|---|
