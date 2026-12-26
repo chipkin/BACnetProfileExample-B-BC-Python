@@ -174,13 +174,13 @@ Writable: **Schedule_Default**.
 
 Object_Identifier, Object_Name, Object_Type, Acked_Transitions, Notification_Class, Event_Enable, Event_State, Notify_Type, Reliability, Status_Flags, Buffer_Size, Client_COV_Increment, Event_Time_Stamps, Log_Buffer, Log_Device_Object_Property, Enable, Log_Interval, Notification_Threshold, Records_Since_Notification, Record_Count, Start_Time, Stop_Time, Stop_When_Full, Total_Record_Count, Last_Notify_Record, Logging_Type, Trigger, Event_Detection_Enable, Event_Algorithm_Inhibit, Reliability_Evaluation_Inhibit, Property_List.
 
-Writable: **Enable**, **Log_Interval**, **Record_Count**, **Event_Algorithm_Inhibit**, **Reliability_Evaluation_Inhibit**.
+Writable: **Enable**, **Start_Time**, **Stop_Time**, **Log_Interval**, **Record_Count**, **Event_Algorithm_Inhibit**, **Reliability_Evaluation_Inhibit**.
 
 ### Trend Log Multiple 1 "Magenta"
 
 Object_Identifier, Object_Name, Object_Type, Event_State, Status_Flags, Buffer_Size, Log_Buffer, Log_Device_Object_Property, Enable, Log_Interval, Record_Count, Start_Time, Stop_Time, Stop_When_Full, Total_Record_Count, Logging_Type, Trigger, Property_List.
 
-Writable: **Enable**, **Log_Interval**, **Record_Count**.
+Writable: **Enable**, **Start_Time**, **Stop_Time**, **Log_Interval**, **Record_Count**.
 
 ### Network Port 1 "Vermilion"
 

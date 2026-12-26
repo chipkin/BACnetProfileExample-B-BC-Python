@@ -1,0 +1,452 @@
+{
+  "bibbs": [
+    {
+      "enabled": false,
+      "id": "DS-RP-A",
+      "provenance": "derived",
+      "requiredByProfile": true
+    },
+    {
+      "enabled": true,
+      "id": "DS-RP-B",
+      "provenance": "derived",
+      "requiredByProfile": true
+    },
+    {
+      "enabled": false,
+      "id": "DS-RPM-A",
+      "provenance": "derived",
+      "requiredByProfile": true
+    },
+    {
+      "enabled": true,
+      "id": "DS-RPM-B",
+      "provenance": "derived",
+      "requiredByProfile": true
+    },
+    {
+      "enabled": false,
+      "id": "DS-WP-A",
+      "provenance": "derived",
+      "requiredByProfile": true
+    },
+    {
+      "enabled": true,
+      "id": "DS-WP-B",
+      "provenance": "derived",
+      "requiredByProfile": true
+    },
+    {
+      "enabled": true,
+      "id": "DS-WPM-B",
+      "provenance": "derived",
+      "requiredByProfile": true
+    },
+    {
+      "enabled": false,
+      "id": "AE-N-I-B",
+      "provenance": "derived",
+      "requiredByProfile": true
+    },
+    {
+      "enabled": true,
+      "id": "AE-ACK-B",
+      "provenance": "derived",
+      "requiredByProfile": true
+    },
+    {
+      "enabled": true,
+      "id": "AE-INFO-B",
+      "provenance": "derived",
+      "requiredByProfile": true
+    },
+    {
+      "enabled": false,
+      "id": "AE-ESUM-B",
+      "provenance": "derived"
+    },
+    {
+      "enabled": false,
+      "id": "AE-CRL-B",
+      "provenance": "derived"
+    },
+    {
+      "enabled": false,
+      "id": "SCHED-E-B",
+      "provenance": "derived",
+      "requiredByProfile": true
+    },
+    {
+      "enabled": false,
+      "id": "T-VMT-I-B",
+      "provenance": "derived",
+      "requiredByProfile": true
+    },
+    {
+      "enabled": false,
+      "id": "T-ATR-B",
+      "provenance": "derived",
+      "requiredByProfile": true
+    },
+    {
+      "enabled": false,
+      "id": "DM-DDB-A",
+      "provenance": "derived",
+      "requiredByProfile": true
+    },
+    {
+      "enabled": true,
+      "id": "DM-DDB-B",
+      "provenance": "derived",
+      "requiredByProfile": true
+    },
+    {
+      "enabled": true,
+      "id": "DM-DOB-B",
+      "provenance": "derived",
+      "requiredByProfile": true
+    },
+    {
+      "enabled": true,
+      "id": "DM-DCC-B",
+      "provenance": "derived",
+      "requiredByProfile": true
+    },
+    {
+      "enabled": true,
+      "id": "DM-RD-B",
+      "provenance": "derived",
+      "requiredByProfile": true
+    },
+    {
+      "enabled": true,
+      "id": "DM-BR-B",
+      "provenance": "derived",
+      "requiredByProfile": true
+    },
+    {
+      "enabled": true,
+      "id": "DM-TS-B",
+      "provenance": "derived",
+      "requiredByProfile": true
+    },
+    {
+      "enabled": true,
+      "id": "DM-UTC-B",
+      "provenance": "derived",
+      "requiredByProfile": true
+    }
+  ],
+  "epicsHeader": {
+    "characterSetsSupported": {
+      "provenance": "derived",
+      "value": "ISO 10646 (UTF-8) / ANSI X3.4"
+    },
+    "dataLinkOptions": {
+      "provenance": "derived",
+      "value": "BACnet IP, (Annex J)"
+    },
+    "deviceProfile": {
+      "provenance": "user-entered",
+      "value": "B-BC - BACnet Building Controller"
+    },
+    "productDescription": {
+      "provenance": "user-entered",
+      "value": ""
+    },
+    "productName": {
+      "provenance": "user-entered",
+      "value": ""
+    },
+    "specialFunctionality": {
+      "provenance": "derived",
+      "value": "none"
+    }
+  },
+  "identityMutations": [],
+  "infra": {
+    "dccPassword": {
+      "provenance": "derived",
+      "value": ""
+    },
+    "failTimes": {
+      "provenance": "derived",
+      "value": [
+        [
+          "Notification Fail Time",
+          60
+        ],
+        [
+          "Internal Processing Fail Time",
+          5
+        ],
+        [
+          "Minimum ON/OFF Time",
+          2
+        ],
+        [
+          "Schedule Evaluation Fail Time",
+          10
+        ],
+        [
+          "External Command Fail Time",
+          5
+        ],
+        [
+          "Program Object State Change Fail Time",
+          5
+        ],
+        [
+          "Acknowledgement Fail Time",
+          2
+        ],
+        [
+          "Slave Proxy Confirm Interval",
+          6
+        ],
+        [
+          "Unconfirmed Response Fail Time",
+          5
+        ],
+        [
+          "Activate Changes Fail Time",
+          30
+        ],
+        [
+          "Auto Negotiation Fail Time",
+          15
+        ],
+        [
+          "Foreign Device Registration Fail Time",
+          10
+        ],
+        [
+          "Channel Write Fail Time",
+          30
+        ]
+      ]
+    },
+    "networkPortInstance": {
+      "provenance": "captured",
+      "value": 1
+    },
+    "rebootWindow": {
+      "provenance": "derived",
+      "value": {
+        "activateChangesMs": 30000,
+        "coldstartMs": 60000,
+        "warmstartMs": 30000
+      }
+    },
+    "reinitializePassword": {
+      "provenance": "derived",
+      "value": ""
+    },
+    "timeouts": {
+      "provenance": "captured",
+      "value": {
+        "apdu": 4000,
+        "reply": 1000,
+        "segment": 1000
+      }
+    },
+    "valueRestrictions": {
+      "provenance": "derived",
+      "value": [
+        {
+          "datatype": "unsigned-integer",
+          "kind": "range",
+          "max": 65535,
+          "min": 0
+        },
+        {
+          "datatype": "signed-integer",
+          "kind": "range",
+          "max": 2147483647,
+          "min": -2147483648
+        },
+        {
+          "datatype": "real",
+          "kind": "range",
+          "max": 3.4e+38,
+          "min": -3.4e+38,
+          "resolution": 0.01
+        },
+        {
+          "datatype": "character-string",
+          "kind": "length",
+          "max": 64
+        },
+        {
+          "datatype": "octet-string",
+          "kind": "length",
+          "max": 256
+        },
+        {
+          "datatype": "list",
+          "kind": "length",
+          "max": 10
+        }
+      ]
+    }
+  },
+  "snapshotCapturedAt": "2026-12-26T02:26:04.010Z",
+  "testPoints": [
+    {
+      "included": true,
+      "kind": "commandable",
+      "objectIdentifier": {
+        "instance": 1,
+        "type": "analogOutput"
+      },
+      "propertyIdentifier": "presentValue",
+      "provenance": "derived",
+      "suggestedTestValue": 6,
+      "writePriority": 16
+    },
+    {
+      "included": false,
+      "kind": "writable",
+      "notes": "Present_Value: writable only if the vendor allows it; include after checking",
+      "objectIdentifier": {
+        "instance": 1,
+        "type": "analogValue"
+      },
+      "propertyIdentifier": "presentValue",
+      "provenance": "derived",
+      "suggestedTestValue": 51,
+      "writePriority": 16
+    },
+    {
+      "included": true,
+      "kind": "commandable",
+      "objectIdentifier": {
+        "instance": 1,
+        "type": "binaryOutput"
+      },
+      "propertyIdentifier": "presentValue",
+      "provenance": "derived",
+      "writePriority": 16
+    },
+    {
+      "included": true,
+      "kind": "commandable",
+      "objectIdentifier": {
+        "instance": 1,
+        "type": "multiStateOutput"
+      },
+      "propertyIdentifier": "presentValue",
+      "provenance": "derived",
+      "writePriority": 16
+    },
+    {
+      "included": false,
+      "kind": "writable",
+      "notes": "Out_Of_Service: writable on this object only if the vendor allows it; include after checking",
+      "objectIdentifier": {
+        "instance": 1,
+        "type": "analogInput"
+      },
+      "propertyIdentifier": "outOfService",
+      "provenance": "derived",
+      "writePriority": 16
+    },
+    {
+      "included": false,
+      "kind": "writable",
+      "notes": "Out_Of_Service: writable on this object only if the vendor allows it; include after checking",
+      "objectIdentifier": {
+        "instance": 1,
+        "type": "analogOutput"
+      },
+      "propertyIdentifier": "outOfService",
+      "provenance": "derived",
+      "writePriority": 16
+    },
+    {
+      "included": false,
+      "kind": "writable",
+      "notes": "Out_Of_Service: writable on this object only if the vendor allows it; include after checking",
+      "objectIdentifier": {
+        "instance": 1,
+        "type": "analogValue"
+      },
+      "propertyIdentifier": "outOfService",
+      "provenance": "derived",
+      "writePriority": 16
+    },
+    {
+      "included": false,
+      "kind": "writable",
+      "notes": "Out_Of_Service: writable on this object only if the vendor allows it; include after checking",
+      "objectIdentifier": {
+        "instance": 1,
+        "type": "binaryInput"
+      },
+      "propertyIdentifier": "outOfService",
+      "provenance": "derived",
+      "writePriority": 16
+    },
+    {
+      "included": false,
+      "kind": "writable",
+      "notes": "Out_Of_Service: writable on this object only if the vendor allows it; include after checking",
+      "objectIdentifier": {
+        "instance": 1,
+        "type": "binaryOutput"
+      },
+      "propertyIdentifier": "outOfService",
+      "provenance": "derived",
+      "writePriority": 16
+    },
+    {
+      "included": false,
+      "kind": "writable",
+      "notes": "Out_Of_Service: writable on this object only if the vendor allows it; include after checking",
+      "objectIdentifier": {
+        "instance": 1,
+        "type": "multiStateInput"
+      },
+      "propertyIdentifier": "outOfService",
+      "provenance": "derived",
+      "writePriority": 16
+    },
+    {
+      "included": false,
+      "kind": "writable",
+      "notes": "Out_Of_Service: writable on this object only if the vendor allows it; include after checking",
+      "objectIdentifier": {
+        "instance": 1,
+        "type": "multiStateOutput"
+      },
+      "propertyIdentifier": "outOfService",
+      "provenance": "derived",
+      "writePriority": 16
+    },
+    {
+      "included": false,
+      "kind": "writable",
+      "notes": "Out_Of_Service: writable on this object only if the vendor allows it; include after checking",
+      "objectIdentifier": {
+        "instance": 1,
+        "type": "schedule"
+      },
+      "propertyIdentifier": "outOfService",
+      "provenance": "derived",
+      "writePriority": 16
+    },
+    {
+      "included": false,
+      "kind": "writable",
+      "notes": "Out_Of_Service: writable on this object only if the vendor allows it; include after checking",
+      "objectIdentifier": {
+        "instance": 1,
+        "type": "networkPort"
+      },
+      "propertyIdentifier": "outOfService",
+      "provenance": "derived",
+      "writePriority": 16
+    }
+  ],
+  "updatedAt": "2026-12-26T02:26:11.096Z"
+}

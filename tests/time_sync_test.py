@@ -19,8 +19,9 @@ controller's clock with TimeSynchronization (cl. 16.7) and UTCTimeSynchronizatio
   3. TimeSynchronization 2026-12-25 10:00 -> Local_Date 2026-12-25, Local_Time about 10:00;
      Cream TRUE; Saffron 5.0; Chartreuse 5.0 with Priority_Array[8] = 5.0.
   4. TimeSynchronization Monday 2026-10-19 09:00 -> Cream FALSE; Saffron and Chartreuse 75.0.
-  5. UTCTimeSynchronization Monday 2026-10-19 07:00 (UTC_Offset 0) -> Local_Time about
-     07:00; before the 08:00 transition: 20.0.
+  5. UTCTimeSynchronization with the UTC time of Monday 2026-10-19 07:00 local, by the
+     controller's own UTC_Offset and Daylight_Savings_Status (cl. 12.11.25, 12.11.26)
+     -> Local_Time about 07:00; before the 08:00 transition: 20.0.
 """
 import datetime
 import struct
@@ -37,6 +38,8 @@ CHARTREUSE = (wiretest.OBJECT_TYPE_ANALOG_OUTPUT, 1)   # Analog Output 1, Saffro
 SAFFRON = (17, 1)                                      # Schedule 1
 CREAM = (6, 1)                                         # Calendar 1, Date_List = December 25
 PROPERTY_LOCAL_TIME = 57
+PROPERTY_DAYLIGHT_SAVINGS_STATUS = 24
+PROPERTY_UTC_OFFSET = 119           # minutes from local standard time to UTC, positive west of Greenwich
 SERVICE_UTC_TIME_SYNCHRONIZATION = 9
 SCHEDULE_WRITE_PRIORITY = setup.SCHEDULE_WRITE_PRIORITY
 SCHEDULE_DEFAULT_VALUE = setup.SCHEDULE_DEFAULT_VALUE
@@ -136,13 +139,10 @@ def trend_log_follows(workstation, args):
     record(f"TimeSynchronization {TREND_SYNC_STEP_SECONDS} s ahead: Lilac logs a time-change record of about "
            f"+{TREND_SYNC_STEP_SECONDS} s (cl. 12.25.14)",
            bool(changes) and abs(changes[-1] - TREND_SYNC_STEP_SECONDS) <= 5, f"time-change records {changes}")
-    # Lilac stamps its records in the Device's local time with UTC_Offset 0 (this example
-    # serves none), i.e. UTC; the sync named the host's local time.
-    expected = target.astimezone(datetime.timezone.utc).replace(tzinfo=None)
     latest = records[-1][0] if records else None
     record("...and stamps the records after it with the synchronised time",
-           latest is not None and abs((latest - expected).total_seconds()) <= 10,
-           f"latest record {latest}, synchronised time about {expected} UTC")
+           latest is not None and abs((latest - target).total_seconds()) <= 10,
+           f"latest record {latest}, synchronised time about {target}")
 
 
 def schedule_state(workstation, args):
@@ -182,10 +182,15 @@ def run(workstation, args):
            f"read {state}")
 
     monday_seven = datetime.datetime(2026, 10, 19, 7, 0, 0)
-    synchronize(workstation, args, monday_seven, utc=True)
+    offset = read(workstation, args, DEVICE, PROPERTY_UTC_OFFSET)
+    summer_time = read(workstation, args, DEVICE, PROPERTY_DAYLIGHT_SAVINGS_STATUS)
+    host_offset = time.timezone // 60
+    record("UTC_Offset is this host's time zone", offset == host_offset, f"read {offset}, host {host_offset}")
+    in_utc = monday_seven + datetime.timedelta(minutes=(offset or 0) - (60 if summer_time else 0))
+    synchronize(workstation, args, in_utc, utc=True)
     seconds = local_time_seconds(workstation, args)
-    record("UTCTimeSynchronization 2026-10-19 07:00 (UTC_Offset 0): Local_Time reads about 07:00",
-           near(seconds, monday_seven), f"read {seconds} s after midnight")
+    record("UTCTimeSynchronization of 2026-10-19 07:00 local: Local_Time reads about 07:00",
+           near(seconds, monday_seven), f"sent {in_utc} UTC, read {seconds} s after midnight")
     state = schedule_state(workstation, args)
     record("Monday 2026-10-19 07:00: before the transition, Schedule_Default 20.0",
            state == (False, SCHEDULE_DEFAULT_VALUE, SCHEDULE_DEFAULT_VALUE, SCHEDULE_DEFAULT_VALUE),
