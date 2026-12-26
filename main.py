@@ -46,7 +46,7 @@ import hmac
 import sys
 import threading
 import time
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timedelta
 
 from common import cas_example_helper as helper
 
@@ -137,6 +137,14 @@ class Clock:
 
     def now(self):
         return datetime.fromtimestamp(self.seconds())
+
+    @staticmethod
+    def utc_offset():
+        """Minutes from local standard time to UTC: positive west of Greenwich. Summer time is not in it."""
+        return time.timezone // 60
+
+    def summer_time(self):
+        return time.localtime(self.seconds()).tm_isdst > 0
 
     def set(self, instance, year, month, day, weekday, hour, minute, second, hundredths):
         """The stack calls this with the new local time, for both synchronisation services."""
@@ -251,7 +259,6 @@ class Controller:
         device.add_binary_output(1, "Fuchsia", on_change=self.show_change)
         device.add_multi_state_output(1, "Indigo", states=STATES, on_change=self.show_change)
         self.diamond = device.add_analog_value(1, "Diamond", units=Units.PERCENT, value=50.0)
-        self.diamond.reliability = Reliability.COMMUNICATION_FAILURE  # nothing has been read yet
         self.name(ObjectType.NETWORK_PORT, "Vermilion")
 
     @staticmethod
@@ -274,7 +281,9 @@ class Controller:
                 (raw.BACnetStack_RegisterCallbackCompleteRestore, file.complete_restore)):
             device.on_stack_thread(register, function)
         this_device = (ObjectType.DEVICE, device.instance)
-        for property_id, value in ((Property.LOCAL_DATE, lambda: clock.now().date()), (Property.LOCAL_TIME, lambda: clock.now().time())):
+        # The stack makes local time from the last two: for time stamps, logs, schedules and UTCTimeSynchronization.
+        for property_id, value in ((Property.LOCAL_DATE, lambda: clock.now().date()), (Property.LOCAL_TIME, lambda: clock.now().time()),
+                                   (Property.UTC_OFFSET, clock.utc_offset), (Property.DAYLIGHT_SAVINGS_STATUS, clock.summer_time)):
             self.call(raw.BACnetStack_SetPropertyEnabled, ObjectType.DEVICE, device.instance, property_id, True)
             device.serve(this_device, property_id, value)
 
@@ -312,6 +321,8 @@ class Controller:
         delay = 0  # seconds that Diamond must be outside before it is an alarm
         self.call(raw.BACnetStack_SetIntrinsicOutOfRangeAlgorithm, ObjectType.ANALOG_VALUE, 1, LOW_LIMIT, HIGH_LIMIT, DEADBAND,
                   True, True, delay, False, 0, True)
+        # Nothing has been read yet. Set this after the alarm: the stack then sees the fault, and Event_State follows.
+        self.diamond.reliability = Reliability.COMMUNICATION_FAILURE
 
     # --- Schedule and calendar (SCHED-E-B) -----------------------------------
     def add_schedule_and_calendar(self):
@@ -361,16 +372,17 @@ class Controller:
         # Lilac records Bronze for ten minutes from now. Set the time before the interval.
         self.call(raw.BACnetStack_AddTrendLogObject, 1, ObjectType.ANALOG_INPUT, 1, Property.PRESENT_VALUE, False, 0, LOG_SIZE, False, 0)
         self.name(ObjectType.TREND_LOG, "Lilac")
-        start = datetime.fromtimestamp(self.clock.seconds(), timezone.utc)  # this device serves no UTC_Offset: UTC
+        start = self.clock.now()
         moments = []
         for moment in (start, start + timedelta(minutes=10)):
             moments += [moment.hour, moment.minute, moment.second, 0, moment.year - 1900, moment.month, moment.day, ANY]
         self.call(raw.BACnetStack_SetTrendLogStartStopTime, ObjectType.TREND_LOG, 1, *moments)
-        self.call(raw.BACnetStack_SetTrendLogTypeToPolled, ObjectType.TREND_LOG, 1, True, False, LOG_INTERVAL)
         # It tells Crimson's recipients after every LOG_NOTIFY_EVERY records, so that they can fetch them with ReadRange.
         self.call(raw.BACnetStack_SetAlarmsAndEventsForObjectEnabled, ObjectType.TREND_LOG, 1, 1, NOTIFY_EVENT,
                   True, False, True, True, True)
         self.call(raw.BACnetStack_SetIntrinsicBufferReadyAlgorithm, ObjectType.TREND_LOG, 1, LOG_NOTIFY_EVERY, 0, True)
+        # Start logging last: a record written before the line above would shift the count of the notifications.
+        self.call(raw.BACnetStack_SetTrendLogTypeToPolled, ObjectType.TREND_LOG, 1, True, False, LOG_INTERVAL)
 
         # Magenta records three values together.
         self.call(raw.BACnetStack_AddTrendLogMultipleObject, 1, LOG_SIZE)

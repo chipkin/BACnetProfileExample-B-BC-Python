@@ -1,0 +1,2245 @@
+{
+  "capabilities": {
+    "maxApduLength": 1476,
+    "objectTypesSupported": [
+      "analogInput",
+      "analogOutput",
+      "analogValue",
+      "binaryInput",
+      "binaryOutput",
+      "calendar",
+      "device",
+      "file",
+      "multiStateInput",
+      "multiStateOutput",
+      "notificationClass",
+      "schedule",
+      "trendLog",
+      "trendLogMultiple",
+      "networkPort"
+    ],
+    "segmentation": "both",
+    "servicesExecuted": [
+      "readProperty",
+      "readPropertyMultiple",
+      "writeProperty",
+      "writePropertyMultiple",
+      "acknowledgeAlarm",
+      "getEventInformation",
+      "atomicReadFile",
+      "atomicWriteFile",
+      "readRange",
+      "deviceCommunicationControl",
+      "reinitializeDevice",
+      "timeSynchronization",
+      "utcTimeSynchronization",
+      "whoHas",
+      "whoIs"
+    ],
+    "servicesRemovedByBibb": {
+      "getEnrollmentSummary": [
+        "AE-ESUM-B"
+      ]
+    },
+    "servicesSupported": [
+      "acknowledgeAlarm",
+      "confirmedEventNotification",
+      "atomicReadFile",
+      "atomicWriteFile",
+      "readProperty",
+      "readPropertyMultiple",
+      "writeProperty",
+      "writePropertyMultiple",
+      "deviceCommunicationControl",
+      "reinitializeDevice",
+      "iAm",
+      "iHave",
+      "unconfirmedEventNotification",
+      "timeSynchronization",
+      "whoHas",
+      "whoIs",
+      "readRange",
+      "utcTimeSynchronization",
+      "getEventInformation"
+    ]
+  },
+  "conflicts": [],
+  "declared": {
+    "bibbs": [
+      "DS-RP-A",
+      "DS-RP-B",
+      "DS-RPM-A",
+      "DS-RPM-B",
+      "DS-WP-A",
+      "DS-WP-B",
+      "DS-WPM-B",
+      "AE-N-I-B",
+      "AE-ACK-B",
+      "AE-INFO-B",
+      "AE-CRL-B",
+      "SCHED-E-B",
+      "T-VMT-I-B",
+      "T-ATR-B",
+      "DM-DDB-A",
+      "DM-DDB-B",
+      "DM-DOB-B",
+      "DM-DCC-B",
+      "DM-TS-B",
+      "DM-UTC-B",
+      "DM-RD-B",
+      "DM-BR-B"
+    ],
+    "options": {
+      "4.1::Can read REAL property values": "the polled Present_Value is a REAL",
+      "4.1::Can read non-array properties": "polls peer 389002 Analog Input 1 Present_Value with ReadProperty (tests/controller_test.py)",
+      "4.3::Can fallback to ReadProperty upon receipt of UNRECOGNIZED_SERVICE": "after a Reject unrecognized-service to its ReadPropertyMultiple the peer poll uses ReadProperty only (tests/rpm_fallback_test.py)",
+      "4.3::Can read Bit String property values": "Status_Flags (BIT STRING) in the ReadPropertyMultiple poll",
+      "4.3::Can read REAL property values": "Present_Value (REAL) in the ReadPropertyMultiple poll",
+      "4.3::Can read multiple properties from a single object": "every other poll reads the peer's Analog Input 1 Present_Value and Status_Flags in one ReadPropertyMultiple",
+      "4.5::Can write non-array properties": "Schedule 1 writes peer 389002 Analog Output 1 Present_Value (SCHED-E-B; tests/sched_e_b_remote_peer.py)",
+      "4.6::Contains writable BOOLEAN properties": "File 1 Archive",
+      "4.6::Contains writable Enumerated properties": "BO 1 Present_Value",
+      "4.6::Contains writable REAL properties": "AO 1 Present_Value",
+      "4.6::Contains writable Unsigned properties": "MSO 1 Present_Value",
+      "4.6::Contains writable non-array properties": "AO 1 / BO 1 / MSO 1 Present_Value, File 1 Archive",
+      "4.6::Contains writable properties with non-basic data types": "Notification Class 1 Recipient_List, Calendar 1 Date_List",
+      "4.8::Contains multiple objects with writable properties": "AO 1, BO 1, MSO 1 Present_Value and File 1 Archive",
+      "4.8::Contains writable BOOLEAN properties": "File 1 Archive",
+      "4.8::Contains writable Enumerated properties": "BO 1 Present_Value",
+      "4.8::Contains writable REAL properties": "AO 1 Present_Value",
+      "4.8::Contains writable Unsigned properties": "MSO 1 Present_Value",
+      "5.2::Implements intrinsic alarming": "Analog Value 1 (Diamond) intrinsic reporting through Notification Class 1",
+      "5.2::Implements the OUT_OF_RANGE algorithm": "Diamond: limits 10..90, deadband 2",
+      "7.3::Supports periodic logging (polling)": "Trend Log 1 and Trend Log Multiple 1 use polled logging (SetTrendLogTypeToPolled)",
+      "7.6::Implements intrinsic alarming": "Trend Log 1 (Lilac) reports BUFFER_READY intrinsically through Notification Class 1, Notification_Threshold 30 (tests/trend_retrieval_test.py)",
+      "8.18::Supports password protected Backup": "DM-BR-B needs the password (--dcc-password, default \"example\")",
+      "8.18::Supports password protected Restore": "DM-BR-B needs the password (--dcc-password, default \"example\")"
+    },
+    "source": "operator"
+  },
+  "discovered": {
+    "capturedAt": "2026-12-26T02:26:04.010Z",
+    "readDeviceProperties": {
+      "applicationSoftwareVersion": "1.0.0",
+      "firmwareRevision": "6.4.0",
+      "modelName": "CAS BACnet Stack Example - B-BC",
+      "objectName": "Chipkin Example B-BC",
+      "protocolRevision": 30,
+      "protocolVersion": 1,
+      "vendorId": 389,
+      "vendorName": "Chipkin Automation Systems"
+    },
+    "whoIsResults": []
+  },
+  "identity": {
+    "applicationSoftwareVersion": "1.0.0",
+    "deviceInstance": 389005,
+    "firmwareRevision": "6.4.0",
+    "modelName": "CAS BACnet Stack Example - B-BC",
+    "objectName": "Chipkin Example B-BC",
+    "protocolRevision": 30,
+    "protocolVersion": 1,
+    "vendorId": 389,
+    "vendorName": "Chipkin Automation Systems"
+  },
+  "network": {
+    "address": {
+      "ip": "127.0.0.2",
+      "port": 47852
+    },
+    "transport": "bacnetIp"
+  },
+  "objects": [
+    {
+      "objectIdentifier": {
+        "instance": 1,
+        "type": "analogInput"
+      },
+      "objectName": "Bronze",
+      "properties": {
+        "covIncrement": {
+          "tag": "real",
+          "value": 0.1
+        },
+        "eventState": {
+          "name": "normal",
+          "tag": "enumerated",
+          "value": 0
+        },
+        "outOfService": {
+          "tag": "boolean",
+          "value": false
+        },
+        "presentValue": {
+          "tag": "real",
+          "value": 21.5
+        },
+        "reliability": {
+          "name": "noFaultDetected",
+          "tag": "enumerated",
+          "value": 0
+        },
+        "statusFlags": {
+          "tag": "bitString",
+          "value": [
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        "units": {
+          "name": "degreesCelsius",
+          "tag": "enumerated",
+          "value": 62
+        }
+      }
+    },
+    {
+      "commandable": true,
+      "objectIdentifier": {
+        "instance": 1,
+        "type": "analogOutput"
+      },
+      "objectName": "Chartreuse",
+      "properties": {
+        "covIncrement": {
+          "tag": "real",
+          "value": 0.1
+        },
+        "currentCommandPriority": {
+          "tag": "unsignedInt",
+          "value": 8
+        },
+        "eventState": {
+          "name": "normal",
+          "tag": "enumerated",
+          "value": 0
+        },
+        "outOfService": {
+          "tag": "boolean",
+          "value": false
+        },
+        "presentValue": {
+          "tag": "real",
+          "value": 5
+        },
+        "priorityArray": {
+          "tag": "constructed",
+          "value": [
+            {
+              "tag": "null"
+            },
+            {
+              "tag": "null"
+            },
+            {
+              "tag": "null"
+            },
+            {
+              "tag": "null"
+            },
+            {
+              "tag": "null"
+            },
+            {
+              "tag": "null"
+            },
+            {
+              "tag": "null"
+            },
+            {
+              "tag": "real",
+              "value": 5
+            },
+            {
+              "tag": "null"
+            },
+            {
+              "tag": "null"
+            },
+            {
+              "tag": "null"
+            },
+            {
+              "tag": "null"
+            },
+            {
+              "tag": "null"
+            },
+            {
+              "tag": "null"
+            },
+            {
+              "tag": "null"
+            },
+            {
+              "tag": "null"
+            }
+          ]
+        },
+        "reliability": {
+          "name": "noFaultDetected",
+          "tag": "enumerated",
+          "value": 0
+        },
+        "relinquishDefault": {
+          "tag": "real",
+          "value": 20
+        },
+        "statusFlags": {
+          "tag": "bitString",
+          "value": [
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        "units": {
+          "name": "degreesCelsius",
+          "tag": "enumerated",
+          "value": 62
+        }
+      }
+    },
+    {
+      "objectIdentifier": {
+        "instance": 1,
+        "type": "analogValue"
+      },
+      "objectName": "Diamond",
+      "properties": {
+        "ackedTransitions": {
+          "tag": "bitString",
+          "value": [
+            true,
+            true,
+            true
+          ]
+        },
+        "covIncrement": {
+          "tag": "real",
+          "value": 0.1
+        },
+        "deadband": {
+          "tag": "real",
+          "value": 2
+        },
+        "eventAlgorithmInhibit": {
+          "tag": "boolean",
+          "value": false
+        },
+        "eventDetectionEnable": {
+          "tag": "boolean",
+          "value": true
+        },
+        "eventEnable": {
+          "tag": "bitString",
+          "value": [
+            true,
+            false,
+            true
+          ]
+        },
+        "eventState": {
+          "name": "fault",
+          "tag": "enumerated",
+          "value": 1
+        },
+        "eventTimeStamps": {
+          "tag": "constructed",
+          "value": [
+            {
+              "tag": "constructed",
+              "value": [
+                {
+                  "tag": "date",
+                  "value": {
+                    "day": 255,
+                    "month": 255,
+                    "weekday": 255,
+                    "year": 2155
+                  }
+                },
+                {
+                  "tag": "time",
+                  "value": {
+                    "hour": 255,
+                    "hundredths": 255,
+                    "minute": 255,
+                    "second": 255
+                  }
+                }
+              ]
+            },
+            {
+              "tag": "constructed",
+              "value": [
+                {
+                  "tag": "date",
+                  "value": {
+                    "day": 25,
+                    "month": 12,
+                    "weekday": 5,
+                    "year": 2026
+                  }
+                },
+                {
+                  "tag": "time",
+                  "value": {
+                    "hour": 19,
+                    "hundredths": 0,
+                    "minute": 26,
+                    "second": 0
+                  }
+                }
+              ]
+            },
+            {
+              "tag": "constructed",
+              "value": [
+                {
+                  "tag": "date",
+                  "value": {
+                    "day": 255,
+                    "month": 255,
+                    "weekday": 255,
+                    "year": 2155
+                  }
+                },
+                {
+                  "tag": "time",
+                  "value": {
+                    "hour": 255,
+                    "hundredths": 255,
+                    "minute": 255,
+                    "second": 255
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "highLimit": {
+          "tag": "real",
+          "value": 90
+        },
+        "limitEnable": {
+          "tag": "bitString",
+          "value": [
+            true,
+            true
+          ]
+        },
+        "lowLimit": {
+          "tag": "real",
+          "value": 10
+        },
+        "notificationClass": {
+          "tag": "unsignedInt",
+          "value": 1
+        },
+        "notifyType": {
+          "name": "alarm",
+          "tag": "enumerated",
+          "value": 0
+        },
+        "outOfService": {
+          "tag": "boolean",
+          "value": false
+        },
+        "presentValue": {
+          "tag": "real",
+          "value": 50
+        },
+        "reliability": {
+          "name": "communicationFailure",
+          "tag": "enumerated",
+          "value": 12
+        },
+        "reliabilityEvaluationInhibit": {
+          "tag": "boolean",
+          "value": false
+        },
+        "statusFlags": {
+          "tag": "bitString",
+          "value": [
+            true,
+            true,
+            false,
+            false
+          ]
+        },
+        "timeDelay": {
+          "tag": "unsignedInt",
+          "value": 0
+        },
+        "timeDelayNormal": {
+          "tag": "unsignedInt",
+          "value": 0
+        },
+        "units": {
+          "name": "percent",
+          "tag": "enumerated",
+          "value": 98
+        }
+      }
+    },
+    {
+      "objectIdentifier": {
+        "instance": 1,
+        "type": "binaryInput"
+      },
+      "objectName": "Emerald",
+      "properties": {
+        "eventState": {
+          "name": "normal",
+          "tag": "enumerated",
+          "value": 0
+        },
+        "outOfService": {
+          "tag": "boolean",
+          "value": false
+        },
+        "polarity": {
+          "name": "normal",
+          "tag": "enumerated",
+          "value": 0
+        },
+        "presentValue": {
+          "name": "inactive",
+          "tag": "enumerated",
+          "value": 0
+        },
+        "reliability": {
+          "name": "noFaultDetected",
+          "tag": "enumerated",
+          "value": 0
+        },
+        "statusFlags": {
+          "tag": "bitString",
+          "value": [
+            false,
+            false,
+            false,
+            false
+          ]
+        }
+      }
+    },
+    {
+      "commandable": true,
+      "objectIdentifier": {
+        "instance": 1,
+        "type": "binaryOutput"
+      },
+      "objectName": "Fuchsia",
+      "properties": {
+        "currentCommandPriority": {
+          "tag": "null"
+        },
+        "eventState": {
+          "name": "normal",
+          "tag": "enumerated",
+          "value": 0
+        },
+        "outOfService": {
+          "tag": "boolean",
+          "value": false
+        },
+        "polarity": {
+          "name": "normal",
+          "tag": "enumerated",
+          "value": 0
+        },
+        "presentValue": {
+          "name": "inactive",
+          "tag": "enumerated",
+          "value": 0
+        },
+        "priorityArray": {
+          "tag": "constructed",
+          "value": [
+            {
+              "tag": "null"
+            },
+            {
+              "tag": "null"
+            },
+            {
+              "tag": "null"
+            },
+            {
+              "tag": "null"
+            },
+            {
+              "tag": "null"
+            },
+            {
+              "tag": "null"
+            },
+            {
+              "tag": "null"
+            },
+            {
+              "tag": "null"
+            },
+            {
+              "tag": "null"
+            },
+            {
+              "tag": "null"
+            },
+            {
+              "tag": "null"
+            },
+            {
+              "tag": "null"
+            },
+            {
+              "tag": "null"
+            },
+            {
+              "tag": "null"
+            },
+            {
+              "tag": "null"
+            },
+            {
+              "tag": "null"
+            }
+          ]
+        },
+        "reliability": {
+          "name": "noFaultDetected",
+          "tag": "enumerated",
+          "value": 0
+        },
+        "relinquishDefault": {
+          "name": "inactive",
+          "tag": "enumerated",
+          "value": 0
+        },
+        "statusFlags": {
+          "tag": "bitString",
+          "value": [
+            false,
+            false,
+            false,
+            false
+          ]
+        }
+      }
+    },
+    {
+      "objectIdentifier": {
+        "instance": 1,
+        "type": "calendar"
+      },
+      "objectName": "Cream",
+      "properties": {
+        "dateList": {
+          "tag": "constructed",
+          "value": [
+            {
+              "date": {
+                "tag": "date",
+                "value": {
+                  "day": 25,
+                  "month": 12,
+                  "weekday": 255,
+                  "year": 2155
+                }
+              }
+            }
+          ]
+        },
+        "presentValue": {
+          "tag": "boolean",
+          "value": true
+        }
+      }
+    },
+    {
+      "objectIdentifier": {
+        "instance": 389005,
+        "type": "device"
+      },
+      "objectName": "Chipkin Example B-BC",
+      "properties": {
+        "apduSegmentTimeout": {
+          "tag": "unsignedInt",
+          "value": 5000
+        },
+        "apduTimeout": {
+          "tag": "unsignedInt",
+          "value": 4000
+        },
+        "applicationSoftwareVersion": {
+          "tag": "characterString",
+          "value": "1.0.0"
+        },
+        "backupAndRestoreState": {
+          "name": "idle",
+          "tag": "enumerated",
+          "value": 0
+        },
+        "backupFailureTimeout": {
+          "tag": "unsignedInt",
+          "value": 120
+        },
+        "backupPreparationTime": {
+          "tag": "unsignedInt",
+          "value": 5
+        },
+        "configurationFiles": {
+          "tag": "objectIdentifier",
+          "value": {
+            "instance": 1,
+            "type": "file"
+          }
+        },
+        "databaseRevision": {
+          "tag": "unsignedInt",
+          "value": 14
+        },
+        "daylightSavingsStatus": {
+          "tag": "boolean",
+          "value": false
+        },
+        "description": {
+          "tag": "characterString",
+          "value": "Chipkin CAS BACnet Stack example - B-BC (Building Controller) profile. Reads another device, alarms on what it reads, and has a schedule, a calendar, trend logs, time synchronisation, backup and restore."
+        },
+        "deviceAddressBinding": {
+          "tag": "constructed",
+          "value": []
+        },
+        "firmwareRevision": {
+          "tag": "characterString",
+          "value": "6.4.0"
+        },
+        "lastRestoreTime": {
+          "tag": "constructed",
+          "value": [
+            {
+              "tag": "date",
+              "value": {
+                "day": 255,
+                "month": 255,
+                "weekday": 255,
+                "year": 2155
+              }
+            },
+            {
+              "tag": "time",
+              "value": {
+                "hour": 255,
+                "hundredths": 255,
+                "minute": 255,
+                "second": 255
+              }
+            }
+          ]
+        },
+        "localDate": {
+          "tag": "date",
+          "value": {
+            "day": 25,
+            "month": 12,
+            "weekday": 5,
+            "year": 2026
+          }
+        },
+        "localTime": {
+          "tag": "time",
+          "value": {
+            "hour": 19,
+            "hundredths": 66,
+            "minute": 26,
+            "second": 7
+          }
+        },
+        "maxApduLengthAccepted": {
+          "tag": "unsignedInt",
+          "value": 1476
+        },
+        "maxSegmentsAccepted": {
+          "tag": "unsignedInt",
+          "value": 44
+        },
+        "modelName": {
+          "tag": "characterString",
+          "value": "CAS BACnet Stack Example - B-BC"
+        },
+        "numberOfApduRetries": {
+          "tag": "unsignedInt",
+          "value": 1
+        },
+        "protocolObjectTypesSupported": {
+          "tag": "bitString",
+          "value": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            false,
+            true,
+            false,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            true,
+            false,
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        "protocolRevision": {
+          "tag": "unsignedInt",
+          "value": 30
+        },
+        "protocolServicesSupported": {
+          "tag": "bitString",
+          "value": [
+            true,
+            false,
+            true,
+            false,
+            false,
+            false,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            true,
+            false,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        "protocolVersion": {
+          "tag": "unsignedInt",
+          "value": 1
+        },
+        "restoreCompletionTime": {
+          "tag": "unsignedInt",
+          "value": 5
+        },
+        "restorePreparationTime": {
+          "tag": "unsignedInt",
+          "value": 5
+        },
+        "segmentationSupported": {
+          "name": "segmentedBoth",
+          "tag": "enumerated",
+          "value": 0
+        },
+        "systemStatus": {
+          "name": "operational",
+          "tag": "enumerated",
+          "value": 0
+        },
+        "utcOffset": {
+          "tag": "signedInt",
+          "value": 420
+        },
+        "vendorIdentifier": {
+          "tag": "unsignedInt",
+          "value": 389
+        },
+        "vendorName": {
+          "tag": "characterString",
+          "value": "Chipkin Automation Systems"
+        }
+      }
+    },
+    {
+      "objectIdentifier": {
+        "instance": 1,
+        "type": "file"
+      },
+      "objectName": "Ivory",
+      "properties": {
+        "archive": {
+          "tag": "boolean",
+          "value": false
+        },
+        "fileAccessMethod": {
+          "name": "streamAccess",
+          "tag": "enumerated",
+          "value": 1
+        },
+        "fileSize": {
+          "tag": "unsignedInt",
+          "value": 0
+        },
+        "fileType": {
+          "tag": "characterString",
+          "value": "application/octet-stream"
+        },
+        "modificationDate": {
+          "tag": "constructed",
+          "value": [
+            {
+              "tag": "date",
+              "value": {
+                "day": 25,
+                "month": 12,
+                "weekday": 5,
+                "year": 2026
+              }
+            },
+            {
+              "tag": "time",
+              "value": {
+                "hour": 19,
+                "hundredths": 7,
+                "minute": 26,
+                "second": 0
+              }
+            }
+          ]
+        },
+        "readOnly": {
+          "tag": "boolean",
+          "value": false
+        }
+      }
+    },
+    {
+      "objectIdentifier": {
+        "instance": 1,
+        "type": "multiStateInput"
+      },
+      "objectName": "Hot Pink",
+      "properties": {
+        "eventState": {
+          "name": "normal",
+          "tag": "enumerated",
+          "value": 0
+        },
+        "numberOfStates": {
+          "tag": "unsignedInt",
+          "value": 3
+        },
+        "outOfService": {
+          "tag": "boolean",
+          "value": false
+        },
+        "presentValue": {
+          "tag": "unsignedInt",
+          "value": 1
+        },
+        "reliability": {
+          "name": "noFaultDetected",
+          "tag": "enumerated",
+          "value": 0
+        },
+        "stateText": {
+          "tag": "constructed",
+          "value": [
+            {
+              "tag": "characterString",
+              "value": "On"
+            },
+            {
+              "tag": "characterString",
+              "value": "Off"
+            },
+            {
+              "tag": "characterString",
+              "value": "Auto"
+            }
+          ]
+        },
+        "statusFlags": {
+          "tag": "bitString",
+          "value": [
+            false,
+            false,
+            false,
+            false
+          ]
+        }
+      }
+    },
+    {
+      "commandable": true,
+      "objectIdentifier": {
+        "instance": 1,
+        "type": "multiStateOutput"
+      },
+      "objectName": "Indigo",
+      "properties": {
+        "currentCommandPriority": {
+          "tag": "null"
+        },
+        "eventState": {
+          "name": "normal",
+          "tag": "enumerated",
+          "value": 0
+        },
+        "numberOfStates": {
+          "tag": "unsignedInt",
+          "value": 3
+        },
+        "outOfService": {
+          "tag": "boolean",
+          "value": false
+        },
+        "presentValue": {
+          "tag": "unsignedInt",
+          "value": 1
+        },
+        "priorityArray": {
+          "tag": "constructed",
+          "value": [
+            {
+              "tag": "null"
+            },
+            {
+              "tag": "null"
+            },
+            {
+              "tag": "null"
+            },
+            {
+              "tag": "null"
+            },
+            {
+              "tag": "null"
+            },
+            {
+              "tag": "null"
+            },
+            {
+              "tag": "null"
+            },
+            {
+              "tag": "null"
+            },
+            {
+              "tag": "null"
+            },
+            {
+              "tag": "null"
+            },
+            {
+              "tag": "null"
+            },
+            {
+              "tag": "null"
+            },
+            {
+              "tag": "null"
+            },
+            {
+              "tag": "null"
+            },
+            {
+              "tag": "null"
+            },
+            {
+              "tag": "null"
+            }
+          ]
+        },
+        "reliability": {
+          "name": "noFaultDetected",
+          "tag": "enumerated",
+          "value": 0
+        },
+        "relinquishDefault": {
+          "tag": "unsignedInt",
+          "value": 1
+        },
+        "stateText": {
+          "tag": "constructed",
+          "value": [
+            {
+              "tag": "characterString",
+              "value": "On"
+            },
+            {
+              "tag": "characterString",
+              "value": "Off"
+            },
+            {
+              "tag": "characterString",
+              "value": "Auto"
+            }
+          ]
+        },
+        "statusFlags": {
+          "tag": "bitString",
+          "value": [
+            false,
+            false,
+            false,
+            false
+          ]
+        }
+      }
+    },
+    {
+      "objectIdentifier": {
+        "instance": 1,
+        "type": "notificationClass"
+      },
+      "objectName": "Crimson",
+      "properties": {
+        "ackRequired": {
+          "tag": "bitString",
+          "value": [
+            true,
+            false,
+            true
+          ]
+        },
+        "priority": {
+          "tag": "constructed",
+          "value": [
+            {
+              "tag": "unsignedInt",
+              "value": 100
+            },
+            {
+              "tag": "unsignedInt",
+              "value": 50
+            },
+            {
+              "tag": "unsignedInt",
+              "value": 200
+            }
+          ]
+        },
+        "recipientList": {
+          "tag": "constructed",
+          "value": [
+            {
+              "fromTime": {
+                "tag": "time",
+                "value": {
+                  "hour": 0,
+                  "hundredths": 0,
+                  "minute": 0,
+                  "second": 0
+                }
+              },
+              "issueConfirmedNotifications": {
+                "tag": "boolean",
+                "value": false
+              },
+              "processIdentifier": {
+                "tag": "unsignedInt",
+                "value": 1
+              },
+              "recipient": {
+                "tag": "address",
+                "value": {
+                  "macAddress": [
+                    127,
+                    255,
+                    255,
+                    255,
+                    186,
+                    236
+                  ],
+                  "networkNumber": 0
+                }
+              },
+              "toTime": {
+                "tag": "time",
+                "value": {
+                  "hour": 23,
+                  "hundredths": 99,
+                  "minute": 59,
+                  "second": 59
+                }
+              },
+              "transitions": {
+                "tag": "bitString",
+                "value": [
+                  true,
+                  true,
+                  true
+                ]
+              },
+              "validDays": {
+                "tag": "bitString",
+                "value": [
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true,
+                  true
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "objectIdentifier": {
+        "instance": 1,
+        "type": "schedule"
+      },
+      "objectName": "Saffron",
+      "properties": {
+        "effectivePeriod": {
+          "tag": "constructed",
+          "value": [
+            {
+              "tag": "date",
+              "value": {
+                "day": 255,
+                "month": 255,
+                "weekday": 255,
+                "year": 2155
+              }
+            },
+            {
+              "tag": "date",
+              "value": {
+                "day": 255,
+                "month": 255,
+                "weekday": 255,
+                "year": 2155
+              }
+            }
+          ]
+        },
+        "exceptionSchedule": {
+          "tag": "constructed",
+          "value": [
+            {
+              "eventPriority": {
+                "tag": "unsignedInt",
+                "value": 1
+              },
+              "period": {
+                "calendarReference": {
+                  "tag": "objectIdentifier",
+                  "value": {
+                    "instance": 1,
+                    "type": "calendar"
+                  }
+                }
+              },
+              "timeValues": {
+                "tag": "constructed",
+                "value": [
+                  {
+                    "time": {
+                      "tag": "time",
+                      "value": {
+                        "hour": 0,
+                        "hundredths": 0,
+                        "minute": 0,
+                        "second": 0
+                      }
+                    },
+                    "value": {
+                      "tag": "real",
+                      "value": 5
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "listOfObjectPropertyReferences": {
+          "tag": "constructed",
+          "value": [
+            {
+              "tag": "constructed",
+              "value": [
+                {
+                  "tag": "objectIdentifier",
+                  "value": {
+                    "instance": 1,
+                    "type": "analogOutput"
+                  }
+                },
+                {
+                  "tag": "unsignedInt",
+                  "value": 85
+                },
+                {
+                  "tag": "objectIdentifier",
+                  "value": {
+                    "instance": 389005,
+                    "type": "device"
+                  }
+                }
+              ]
+            },
+            {
+              "tag": "constructed",
+              "value": [
+                {
+                  "tag": "objectIdentifier",
+                  "value": {
+                    "instance": 1,
+                    "type": "analogOutput"
+                  }
+                },
+                {
+                  "tag": "unsignedInt",
+                  "value": 85
+                },
+                {
+                  "tag": "objectIdentifier",
+                  "value": {
+                    "instance": 389002,
+                    "type": "device"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "outOfService": {
+          "tag": "boolean",
+          "value": false
+        },
+        "presentValue": {
+          "tag": "real",
+          "value": 5
+        },
+        "priorityForWriting": {
+          "tag": "unsignedInt",
+          "value": 8
+        },
+        "reliability": {
+          "name": "noFaultDetected",
+          "tag": "enumerated",
+          "value": 0
+        },
+        "scheduleDefault": {
+          "tag": "real",
+          "value": 20
+        },
+        "statusFlags": {
+          "tag": "bitString",
+          "value": [
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        "weeklySchedule": {
+          "tag": "constructed",
+          "value": [
+            {
+              "daySchedule": {
+                "tag": "constructed",
+                "value": [
+                  {
+                    "time": {
+                      "tag": "time",
+                      "value": {
+                        "hour": 8,
+                        "hundredths": 0,
+                        "minute": 0,
+                        "second": 0
+                      }
+                    },
+                    "value": {
+                      "tag": "real",
+                      "value": 75
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "daySchedule": {
+                "tag": "constructed",
+                "value": []
+              }
+            },
+            {
+              "daySchedule": {
+                "tag": "constructed",
+                "value": []
+              }
+            },
+            {
+              "daySchedule": {
+                "tag": "constructed",
+                "value": []
+              }
+            },
+            {
+              "daySchedule": {
+                "tag": "constructed",
+                "value": []
+              }
+            },
+            {
+              "daySchedule": {
+                "tag": "constructed",
+                "value": []
+              }
+            },
+            {
+              "daySchedule": {
+                "tag": "constructed",
+                "value": []
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "notReadableProperties": [
+        131
+      ],
+      "objectIdentifier": {
+        "instance": 1,
+        "type": "trendLog"
+      },
+      "objectName": "Lilac",
+      "properties": {
+        "ackedTransitions": {
+          "tag": "bitString",
+          "value": [
+            true,
+            true,
+            true
+          ]
+        },
+        "bufferSize": {
+          "tag": "unsignedInt",
+          "value": 200
+        },
+        "clientCovIncrement": {
+          "tag": "null"
+        },
+        "enable": {
+          "tag": "boolean",
+          "value": true
+        },
+        "eventAlgorithmInhibit": {
+          "tag": "boolean",
+          "value": false
+        },
+        "eventDetectionEnable": {
+          "tag": "boolean",
+          "value": true
+        },
+        "eventEnable": {
+          "tag": "bitString",
+          "value": [
+            true,
+            false,
+            true
+          ]
+        },
+        "eventState": {
+          "name": "normal",
+          "tag": "enumerated",
+          "value": 0
+        },
+        "eventTimeStamps": {
+          "tag": "constructed",
+          "value": [
+            {
+              "tag": "constructed",
+              "value": [
+                {
+                  "tag": "date",
+                  "value": {
+                    "day": 255,
+                    "month": 255,
+                    "weekday": 255,
+                    "year": 2155
+                  }
+                },
+                {
+                  "tag": "time",
+                  "value": {
+                    "hour": 255,
+                    "hundredths": 255,
+                    "minute": 255,
+                    "second": 255
+                  }
+                }
+              ]
+            },
+            {
+              "tag": "constructed",
+              "value": [
+                {
+                  "tag": "date",
+                  "value": {
+                    "day": 255,
+                    "month": 255,
+                    "weekday": 255,
+                    "year": 2155
+                  }
+                },
+                {
+                  "tag": "time",
+                  "value": {
+                    "hour": 255,
+                    "hundredths": 255,
+                    "minute": 255,
+                    "second": 255
+                  }
+                }
+              ]
+            },
+            {
+              "tag": "constructed",
+              "value": [
+                {
+                  "tag": "date",
+                  "value": {
+                    "day": 255,
+                    "month": 255,
+                    "weekday": 255,
+                    "year": 2155
+                  }
+                },
+                {
+                  "tag": "time",
+                  "value": {
+                    "hour": 255,
+                    "hundredths": 255,
+                    "minute": 255,
+                    "second": 255
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "lastNotifyRecord": {
+          "tag": "unsignedInt",
+          "value": 0
+        },
+        "logDeviceObjectProperty": {
+          "tag": "constructed",
+          "value": [
+            {
+              "tag": "objectIdentifier",
+              "value": {
+                "instance": 1,
+                "type": "analogInput"
+              }
+            },
+            {
+              "tag": "unsignedInt",
+              "value": 85
+            }
+          ]
+        },
+        "logInterval": {
+          "tag": "unsignedInt",
+          "value": 100
+        },
+        "loggingType": {
+          "name": "polled",
+          "tag": "enumerated",
+          "value": 0
+        },
+        "notificationClass": {
+          "tag": "unsignedInt",
+          "value": 1
+        },
+        "notificationThreshold": {
+          "tag": "unsignedInt",
+          "value": 30
+        },
+        "notifyType": {
+          "name": "event",
+          "tag": "enumerated",
+          "value": 1
+        },
+        "recordCount": {
+          "tag": "unsignedInt",
+          "value": 9
+        },
+        "recordsSinceNotification": {
+          "tag": "unsignedInt",
+          "value": 9
+        },
+        "reliability": {
+          "name": "noFaultDetected",
+          "tag": "enumerated",
+          "value": 0
+        },
+        "reliabilityEvaluationInhibit": {
+          "tag": "boolean",
+          "value": false
+        },
+        "startTime": {
+          "tag": "constructed",
+          "value": [
+            {
+              "tag": "date",
+              "value": {
+                "day": 25,
+                "month": 12,
+                "weekday": 255,
+                "year": 2026
+              }
+            },
+            {
+              "tag": "time",
+              "value": {
+                "hour": 19,
+                "hundredths": 0,
+                "minute": 26,
+                "second": 0
+              }
+            }
+          ]
+        },
+        "statusFlags": {
+          "tag": "bitString",
+          "value": [
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        "stopTime": {
+          "tag": "constructed",
+          "value": [
+            {
+              "tag": "date",
+              "value": {
+                "day": 25,
+                "month": 12,
+                "weekday": 255,
+                "year": 2026
+              }
+            },
+            {
+              "tag": "time",
+              "value": {
+                "hour": 19,
+                "hundredths": 0,
+                "minute": 36,
+                "second": 0
+              }
+            }
+          ]
+        },
+        "stopWhenFull": {
+          "tag": "boolean",
+          "value": false
+        },
+        "totalRecordCount": {
+          "tag": "unsignedInt",
+          "value": 9
+        },
+        "trigger": {
+          "tag": "boolean",
+          "value": false
+        }
+      }
+    },
+    {
+      "notReadableProperties": [
+        131
+      ],
+      "objectIdentifier": {
+        "instance": 1,
+        "type": "trendLogMultiple"
+      },
+      "objectName": "Magenta",
+      "properties": {
+        "bufferSize": {
+          "tag": "unsignedInt",
+          "value": 200
+        },
+        "enable": {
+          "tag": "boolean",
+          "value": true
+        },
+        "eventState": {
+          "name": "normal",
+          "tag": "enumerated",
+          "value": 0
+        },
+        "logDeviceObjectProperty": {
+          "tag": "constructed",
+          "value": [
+            {
+              "tag": "constructed",
+              "value": [
+                {
+                  "tag": "objectIdentifier",
+                  "value": {
+                    "instance": 1,
+                    "type": "analogInput"
+                  }
+                },
+                {
+                  "tag": "unsignedInt",
+                  "value": 85
+                }
+              ]
+            },
+            {
+              "tag": "constructed",
+              "value": [
+                {
+                  "tag": "objectIdentifier",
+                  "value": {
+                    "instance": 1,
+                    "type": "analogValue"
+                  }
+                },
+                {
+                  "tag": "unsignedInt",
+                  "value": 85
+                }
+              ]
+            },
+            {
+              "tag": "constructed",
+              "value": [
+                {
+                  "tag": "objectIdentifier",
+                  "value": {
+                    "instance": 1,
+                    "type": "analogOutput"
+                  }
+                },
+                {
+                  "tag": "unsignedInt",
+                  "value": 85
+                }
+              ]
+            }
+          ]
+        },
+        "logInterval": {
+          "tag": "unsignedInt",
+          "value": 100
+        },
+        "loggingType": {
+          "name": "polled",
+          "tag": "enumerated",
+          "value": 0
+        },
+        "recordCount": {
+          "tag": "unsignedInt",
+          "value": 9
+        },
+        "startTime": {
+          "tag": "constructed",
+          "value": [
+            {
+              "tag": "date",
+              "value": {
+                "day": 255,
+                "month": 255,
+                "weekday": 255,
+                "year": 2155
+              }
+            },
+            {
+              "tag": "time",
+              "value": {
+                "hour": 255,
+                "hundredths": 255,
+                "minute": 255,
+                "second": 255
+              }
+            }
+          ]
+        },
+        "statusFlags": {
+          "tag": "bitString",
+          "value": [
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        "stopTime": {
+          "tag": "constructed",
+          "value": [
+            {
+              "tag": "date",
+              "value": {
+                "day": 255,
+                "month": 255,
+                "weekday": 255,
+                "year": 2155
+              }
+            },
+            {
+              "tag": "time",
+              "value": {
+                "hour": 255,
+                "hundredths": 255,
+                "minute": 255,
+                "second": 255
+              }
+            }
+          ]
+        },
+        "stopWhenFull": {
+          "tag": "boolean",
+          "value": false
+        },
+        "totalRecordCount": {
+          "tag": "unsignedInt",
+          "value": 9
+        },
+        "trigger": {
+          "tag": "boolean",
+          "value": false
+        }
+      }
+    },
+    {
+      "objectIdentifier": {
+        "instance": 1,
+        "type": "networkPort"
+      },
+      "objectName": "Vermilion",
+      "properties": {
+        "apduLength": {
+          "tag": "unsignedInt",
+          "value": 1476
+        },
+        "bacnetIpMode": {
+          "name": "normal",
+          "tag": "enumerated",
+          "value": 0
+        },
+        "bacnetIpUdpPort": {
+          "tag": "unsignedInt",
+          "value": 47852
+        },
+        "bbmdAcceptFdRegistrations": {
+          "tag": "boolean",
+          "value": false
+        },
+        "bbmdBroadcastDistributionTable": {
+          "tag": "constructed",
+          "value": []
+        },
+        "bbmdForeignDeviceTable": {
+          "tag": "constructed",
+          "value": []
+        },
+        "changesPending": {
+          "tag": "boolean",
+          "value": false
+        },
+        "command": {
+          "name": "idle",
+          "tag": "enumerated",
+          "value": 0
+        },
+        "commandValidationResult": {
+          "tag": "constructed",
+          "value": [
+            {
+              "tag": "constructed",
+              "value": [
+                {
+                  "tag": "date",
+                  "value": {
+                    "day": 255,
+                    "month": 255,
+                    "weekday": 255,
+                    "year": 2155
+                  }
+                },
+                {
+                  "tag": "time",
+                  "value": {
+                    "hour": 255,
+                    "hundredths": 255,
+                    "minute": 255,
+                    "second": 255
+                  }
+                }
+              ]
+            },
+            {
+              "tag": "constructed",
+              "value": [
+                {
+                  "name": "object",
+                  "tag": "enumerated",
+                  "value": 1
+                },
+                {
+                  "name": "success",
+                  "tag": "enumerated",
+                  "value": 84
+                }
+              ]
+            }
+          ]
+        },
+        "fdBbmdAddress": {
+          "tag": "constructed",
+          "value": [
+            {
+              "tag": "null"
+            },
+            {
+              "tag": "unsignedInt",
+              "value": 0
+            }
+          ]
+        },
+        "fdSubscriptionLifetime": {
+          "tag": "unsignedInt",
+          "value": 0
+        },
+        "linkSpeed": {
+          "tag": "real",
+          "value": 0
+        },
+        "networkNumber": {
+          "tag": "unsignedInt",
+          "value": 0
+        },
+        "networkNumberQuality": {
+          "name": "unknown",
+          "tag": "enumerated",
+          "value": 0
+        },
+        "networkType": {
+          "name": "ipv4",
+          "tag": "enumerated",
+          "value": 5
+        },
+        "outOfService": {
+          "tag": "boolean",
+          "value": false
+        },
+        "protocolLevel": {
+          "name": "bacnetApplication",
+          "tag": "enumerated",
+          "value": 2
+        },
+        "reliability": {
+          "name": "noFaultDetected",
+          "tag": "enumerated",
+          "value": 0
+        },
+        "statusFlags": {
+          "tag": "bitString",
+          "value": [
+            false,
+            false,
+            false,
+            false
+          ]
+        }
+      }
+    }
+  ],
+  "provenance": {
+    "epicsHeader": {
+      "characterSetsSupported": "derived",
+      "dataLinkOptions": "derived",
+      "deviceProfile": "user-entered",
+      "productDescription": "user-entered",
+      "productName": "user-entered",
+      "specialFunctionality": "derived"
+    },
+    "generatedAt": "2026-12-26T02:26:11.096Z",
+    "modelReviewedAgainst": "2026-12-26T02:26:04.010Z",
+    "snapshotCapturedAt": "2026-12-26T02:26:04.010Z",
+    "testPoints": 13
+  },
+  "testDatabase": {
+    "commandableTestPoints": [
+      {
+        "defaultPriority": 16,
+        "objectIdentifier": {
+          "instance": 1,
+          "type": "analogOutput"
+        },
+        "propertyIdentifier": "presentValue",
+        "provenance": "derived"
+      },
+      {
+        "defaultPriority": 16,
+        "objectIdentifier": {
+          "instance": 1,
+          "type": "binaryOutput"
+        },
+        "propertyIdentifier": "presentValue",
+        "provenance": "derived"
+      },
+      {
+        "defaultPriority": 16,
+        "objectIdentifier": {
+          "instance": 1,
+          "type": "multiStateOutput"
+        },
+        "propertyIdentifier": "presentValue",
+        "provenance": "derived"
+      }
+    ],
+    "identityMutationTestPoints": [
+      {
+        "notes": "The Device object is the only object whose identity can change, and only by start-up configuration: restart the example with --deviceID <n> or --deviceName <text>. A WriteProperty to the Device's Object_Name or Object_Identifier is refused (write-access-denied), so nothing changes over the network.",
+        "objectIdentifier": {
+          "instance": 389005,
+          "type": "device"
+        },
+        "safeAlternateObjectIdentifier": {
+          "instance": 389905,
+          "type": "device"
+        },
+        "safeAlternateObjectName": "Chipkin Example B-BC Alt"
+      }
+    ],
+    "networkPort": {
+      "activeOne": {
+        "objectIdentifier": {
+          "instance": 1,
+          "type": "networkPort"
+        }
+      }
+    },
+    "passwords": {
+      "dcc": {
+        "password": "example"
+      },
+      "reinitialize": {
+        "password": "example"
+      }
+    },
+    "rebootWindow": {
+      "activateChangesMs": 30000,
+      "coldstartMs": 60000,
+      "warmstartMs": 30000
+    },
+    "timeouts": {
+      "apdu": 3000,
+      "reply": 1000,
+      "scheduleEvaluationFail": 5000,
+      "segment": 1000
+    },
+    "writableTestPoints": [
+      {
+        "notes": "Setpoint; accepts any REAL (no Min_Pres_Value / Max_Pres_Value). Schedule 1 (Saffron) commands it at priority 8, so a test write goes in at priority 7 to be visible in Present_Value.",
+        "objectIdentifier": {
+          "instance": 1,
+          "type": "analogOutput"
+        },
+        "propertyIdentifier": "presentValue",
+        "suggestedTestValue": 24,
+        "writePriority": 7
+      },
+      {
+        "notes": "Relay; 0 inactive / 1 active, else value-out-of-range.",
+        "objectIdentifier": {
+          "instance": 1,
+          "type": "binaryOutput"
+        },
+        "propertyIdentifier": "presentValue",
+        "suggestedTestValue": 1,
+        "writePriority": 16
+      },
+      {
+        "notes": "States 1 .. 3, else value-out-of-range.",
+        "objectIdentifier": {
+          "instance": 1,
+          "type": "multiStateOutput"
+        },
+        "propertyIdentifier": "presentValue",
+        "suggestedTestValue": 2,
+        "writePriority": 16
+      },
+      {
+        "notes": "File 1 (Ivory) Archive, BOOLEAN; not commandable (the priority is ignored). It only marks the file and changes nothing else.",
+        "objectIdentifier": {
+          "instance": 1,
+          "type": "file"
+        },
+        "propertyIdentifier": "archive",
+        "suggestedTestValue": true
+      },
+      {
+        "notes": "Calendar 1 (Cream) Date_List; the stack derives Present_Value from it every tick. Writable over the network (SCHED-E-B).",
+        "objectIdentifier": {
+          "instance": 1,
+          "type": "calendar"
+        },
+        "propertyIdentifier": "dateList"
+      }
+    ],
+    "deviceConfigurationScenario": {
+      "notes": "The Device object is the only object whose identity can change, and only by start-up configuration: restart the example with --deviceID <n> or --deviceName <text>. A WriteProperty to the Device's Object_Name or Object_Identifier is refused (write-access-denied), so nothing changes over the network.",
+      "objectNameChangeMethod": "replaceConfiguration",
+      "safeAlternateObjectIdentifier": {
+        "instance": 389905,
+        "type": "device"
+      },
+      "safeAlternateObjectName": "Chipkin Example B-BC Alt"
+    },
+    "multiStateInputStateTextScenario": {
+      "initialSize": 3,
+      "numberOfStatesPropertyIdentifier": "numberOfStates",
+      "objectIdentifier": {
+        "instance": 1,
+        "type": "multiStateInput"
+      },
+      "stateTextPropertyIdentifier": "stateText"
+    },
+    "objectDeletion": "none",
+    "remoteWhoHasExecution": {
+      "allowedResponseNpdus": [
+        {
+          "destination": {
+            "dnet": 65535
+          }
+        },
+        {
+          "destination": {
+            "dnet": 99
+          }
+        },
+        {
+          "destination": {
+            "dadr": "01",
+            "dnet": 99
+          }
+        }
+      ],
+      "notes": [
+        "TD-side choice for the remote-network Who-Has / Who-Is rows (135.1 9.32.2.x, 9.33.2.x): remote network X = 99, source address Y = 01. The allowed response paths are the clause three: global broadcast, remote broadcast to X, the TD on X."
+      ],
+      "requestNpdu": {
+        "destination": {
+          "dnet": "globalBroadcast"
+        },
+        "source": {
+          "sadr": "01",
+          "snet": 99
+        }
+      }
+    }
+  },
+  "toolDefaultFailTimes": [
+    "Notification Fail Time",
+    "Internal Processing Fail Time",
+    "Minimum ON/OFF Time",
+    "Schedule Evaluation Fail Time",
+    "External Command Fail Time",
+    "Program Object State Change Fail Time",
+    "Acknowledgement Fail Time",
+    "Slave Proxy Confirm Interval",
+    "Unconfirmed Response Fail Time",
+    "Activate Changes Fail Time",
+    "Auto Negotiation Fail Time",
+    "Foreign Device Registration Fail Time",
+    "Channel Write Fail Time"
+  ]
+}
